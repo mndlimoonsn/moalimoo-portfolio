@@ -1,0 +1,20 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f5f1">
+  <meta name="description" content="{{ profile.intro|default:'A thoughtful software developer portfolio.' }}">
+  <title>{{ profile.name|default:'Your Name' }} · {{ profile.role|default:'Developer' }}</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='14' fill='%23c9b8ff'/%3E%3Ccircle cx='20' cy='20' r='8' fill='%232d283b'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="{% static 'portfolio/css/site.css' %}">
+  <script>try { document.documentElement.dataset.theme = localStorage.getItem('portfolio-theme') === 'matrix' ? 'matrix' : 'normal'; } catch { document.documentElement.dataset.theme = 'normal'; }</script>
+</head>
+<body data-theme="normal">
+  <canvas class="matrix-rain" aria-hidden="true"></canvas>
+  <div class="transition-field" aria-hidden="true"><canvas></canvas><span class="transition-word">WAKE UP</span></div>
+  {% block content %}{% endblock %}
+  <script type="module" src="{% static 'portfolio/js/site.js' %}"></script>
+</body>
+</html>

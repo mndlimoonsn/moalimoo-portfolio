@@ -1,0 +1,33 @@
+<button class="skill-chip" type="button" data-skill-effect="{{ skill_key }}">
+  <span class="skill-chip-label">{% if skill %}{{ skill.name }}{% else %}{{ skill_label }}{% endif %}</span>
+  <svg class="skill-art" viewBox="0 0 180 56" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+    {% if skill_key == "python" %}
+      <path class="skill-python-trail skill-python-trail-a" d="M8 28C8 8 30 7 42 20s25 17 36 8 25-18 37-6 28 20 41 6 13-16 16-8"/>
+      <path class="skill-python-trail skill-python-trail-b" d="M172 28c0 20-22 21-34 8s-25-17-36-8-25 18-37 6-28-20-41-6S11 44 8 36"/>
+      <circle class="skill-python-head skill-python-head-a" cx="8" cy="28" r="3"/><circle class="skill-python-head skill-python-head-b" cx="172" cy="28" r="3"/>
+      <circle class="skill-python-eye" cx="9" cy="27" r=".65"/><circle class="skill-python-eye" cx="171" cy="27" r=".65"/>
+    {% elif skill_key == "django" %}
+      <rect class="skill-django-frame" x="8" y="8" width="164" height="40" rx="5"/>
+      <path class="skill-django-grid" d="M8 20h164M8 36h164M48 8v40M90 8v40M132 8v40M28 20v16m124-16v16"/>
+      <path class="skill-django-core" d="M78 20h24v16H78z"/>
+    {% elif skill_key == "backend-development" %}
+      <path class="skill-backend-stream skill-backend-stream-a" d="M12 14h37l10 8h26m83 12h-38l-12-8H91"/>
+      <path class="skill-backend-stream skill-backend-stream-b" d="M14 42h24l10-8h32m85-20h-27l-12 8H91"/>
+      <path class="skill-backend-stream skill-backend-stream-c" d="M12 28h39m78 0h39"/>
+      <circle class="skill-backend-pulse" cx="88" cy="28" r="3"/><circle class="skill-backend-node" cx="53" cy="22" r="2"/><circle class="skill-backend-node" cx="127" cy="34" r="2"/>
+    {% elif skill_key == "frontend-development" %}
+      <rect class="skill-frontend-window" x="9" y="9" width="162" height="38" rx="5"/>
+      <path class="skill-frontend-toolbar" d="M9 19h162m-151-5h.5m5 0h.5m5 0h.5"/>
+      <rect class="skill-frontend-panel skill-frontend-panel-a" x="19" y="25" width="38" height="14" rx="2"/>
+      <rect class="skill-frontend-panel skill-frontend-panel-b" x="66" y="25" width="43" height="14" rx="2"/>
+      <rect class="skill-frontend-panel skill-frontend-panel-c" x="118" y="25" width="42" height="14" rx="2"/>
+      <path class="skill-frontend-cursor" d="M137 28l10 12-5 .3-2.2 4.7-2.3-1.1 2.2-4.6z"/>
+    {% elif skill_key == "web-development" %}
+      <path class="skill-web-link skill-web-link-a" d="M20 38l35-20 35 20 35-20 35 20M20 38h70m35-20h35"/>
+      <circle class="skill-web-node skill-web-node-a" cx="20" cy="38" r="4"/><circle class="skill-web-node skill-web-node-b" cx="55" cy="18" r="4"/>
+      <circle class="skill-web-node skill-web-node-c" cx="90" cy="38" r="4"/><circle class="skill-web-node skill-web-node-d" cx="125" cy="18" r="4"/><circle class="skill-web-node skill-web-node-e" cx="160" cy="38" r="4"/>
+    {% else %}
+      <path class="skill-custom-signal" d="M12 28h44l10-10 18 20 18-20 14 10h52"/>
+    {% endif %}
+  </svg>
+</button>
